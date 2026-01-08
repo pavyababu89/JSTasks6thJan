@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS TAsks PAge2</title>
+</head>
+<body>
+    <u>11. Create a paragraph and change its text direction (LTR / RTL)</u>
+    <p id="dirText">This text direction will change</p>
+    <button onclick="changeDirection()">Change Direction</button>
+
+    <script>
+        function changeDirection() {
+            let para = document.getElementById("dirText");
+            para.style.direction =
+                para.style.direction === "rtl" ? "ltr" : "rtl";
+        }
+    </script><br><hr>
+
+    
+<u>12. Create an input field and display a message when it loses focus</u><br><br>
+    <input type="text" id="focusInput" placeholder="Click and then click outside">
+    <p id="focusMsg"></p>
+
+   <script>
+    document.getElementById("focusInput").onblur = function () {
+        document.getElementById("focusMsg").innerText = "Input field lost focus";
+    };
+</script>
+<br><hr>
+
+    
+    <u>13. Create a button that changes the font color of only even paragraphs</u>
+    <p>Paragraph 1</p>
+    <p>Paragraph 2</p>
+    <p>Paragraph 3</p>
+    <p>Paragraph 4</p>
+
+    <button onclick="changeEven()">Change Even Paragraph Color</button>
+
+    <script>
+        function changeEven() {
+            let paras = document.querySelectorAll("p");
+            paras.forEach((p, index) => {
+                if ((index + 1) % 2 === 0) {
+                    p.style.color = "blue";
+                }
+            });
+        }
+    </script><br><hr>
+
+
+    <u>14. Display the number of images present on the page</u><br><br>
+    <img src="Beautiful.jpg" width="50">
+    <img src="gooddino.jpeg" width="50">
+
+    <p id="imgCount"></p>
+
+    <script>
+        let images = document.getElementsByTagName("img").length;
+        document.getElementById("imgCount").innerText =
+            "Total images on the page: " + images;
+    </script>
+    <br><hr>
+
+
+    <u>15. Create a button that changes the text to uppercase and lowercase alternately</u>
+    <p id="caseText">This text will change case</p>
+    <button onclick="changeCase()">Change Case</button>
+
+    <script>
+        let isUpper = false;
+
+        function changeCase() {
+            let text = document.getElementById("caseText");
+            if (isUpper) {
+                text.innerText = text.innerText.toLowerCase();
+            } else {
+                text.innerText = text.innerText.toUpperCase();
+            }
+            isUpper = !isUpper;
+        }
+    </script>
+    <br><hr>
+
+
+    <u>16. Create a simple form and display a thank-you message after submission</u><br><br>
+    <form onsubmit="showMessage(event)">
+    <input type="text" placeholder="Enter name" required><br><br>
+    <button type="submit">Submit</button>
+    </form>
+    <p id="thankMsg"></p>
+    <script>
+        function showMessage(event) {
+            event.preventDefault();
+            document.getElementById("thankMsg").innerText =
+                "Thank you for submitting the form!";
+        }
+    </script>
+    <br><hr>
+
+
+    <u>17. Create a div and change its border width using JavaScript</u><br><br>
+    <div id="box" style="width:150px; height:100px; border:2px solid black;">
+    Box
+    </div>
+
+    <button onclick="changeBorder()">Change Border Width</button>
+
+    <script>
+        function changeBorder() {
+            document.getElementById("box").style.borderWidth = "6px";
+        }
+    </script>
+    <br><hr>
+
+
+    <u>18. Display the current URL on the webpage</u><br>
+    <p id="url"></p>
+
+    <script>
+        document.getElementById("url").innerText =
+            "Current URL: " + window.location.href;
+    </script>
+    <br><hr>
+
+
+    <u>19. Create a button that resets only one specific input field</u><br><br>
+    <input type="text" id="name" placeholder="Name"><br><br>
+    <input type="text" id="email" placeholder="Email"><br><br>
+
+    <button onclick="resetName()">Reset Name Only</button>
+
+    <script>
+        function resetName() {
+            document.getElementById("name").value = "";
+        }
+    </script>
+    <br><hr>
+
+
+    <u>20. Create a paragraph and add extra spacing between words</u><br><br>
+    <p id="wordSpace">This paragraph will have extra word spacing</p>
+    <button onclick="addSpacing()">Add Word Spacing</button>
+
+    <script>
+        function addSpacing() {
+            document.getElementById("wordSpace").style.wordSpacing = "10px";
+        }
+    </script>
+    <br><hr>
+</body>
+</html>

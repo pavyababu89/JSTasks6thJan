@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Tasks PAge 4</title>
+</head>
+<body>
+    <u>31. Create a button that sorts a list of names alphabetically</u><br><br>
+    <ul id="nameList">
+    <li>Ravi</li>
+    <li>Anita</li>
+    <li>Karan</li>
+    <li>Bhavya</li>
+</ul>
+
+<button onclick="sortNames()">Sort Names</button>
+
+<script>
+    function sortNames() {
+        let list = document.getElementById("nameList");
+        let items = Array.from(list.getElementsByTagName("li"));
+
+        items.sort((a, b) => a.innerText.localeCompare(b.innerText));
+
+        list.innerHTML = "";
+        items.forEach(item => list.appendChild(item));
+    }
+</script>
+<br><hr>
+
+
+    <u>32. Validate that a number entered is within a given range</u><br><br>
+    <input type="number" id="rangeInput" placeholder="Enter number (1–100)">
+    <button onclick="checkRange()">Check</button>
+
+    <p id="rangeMsg"></p>
+
+    <script>
+        function checkRange() {
+            let num = document.getElementById("rangeInput").value;
+
+            if (num >= 1 && num <= 100) {
+                document.getElementById("rangeMsg").innerText = "Number is within range";
+            } else {
+                document.getElementById("rangeMsg").innerText = "Number is out of range";
+            }
+        }
+    </script>
+    <br><hr>
+
+
+    <u>33. Create a button that changes the page language direction (LTR / RTL)</u><br><br>
+        <button onclick="toggleDirection()">Toggle Direction</button>
+
+    <script>
+        function toggleDirection() {
+            document.body.style.direction =
+                document.body.style.direction === "rtl" ? "ltr" : "rtl";
+        }
+    </script>
+    <br><hr>
+
+
+    <u>34. Display a message when the user switches browser tabs</u><br><br>
+    <p id="tabMsg"></p>
+
+    <script>
+        document.addEventListener("visibilitychange", function () {
+            if (document.hidden) {
+                document.getElementById("tabMsg").innerText =
+                    "You switched to another tab";
+            } else {
+                document.getElementById("tabMsg").innerText =
+                    "You are back on this tab";
+            }
+        });
+    </script>
+    <br><hr>
+
+
+    <u>35. Create a form and highlight empty fields on submit</u><br><br>
+    <form onsubmit="validateForm(event)">
+    <input type="text" id="nameField" placeholder="Name"><br><br>
+    <input type="email" id="emailField" placeholder="Email"><br><br>
+    <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        function validateForm(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("nameField");
+            let email = document.getElementById("emailField");
+
+            name.style.border = "";
+            email.style.border = "";
+
+            if (name.value === "") {
+                name.style.border = "2px solid red";
+            }
+            if (email.value === "") {
+                email.style.border = "2px solid red";
+            }
+        }
+    </script>
+    <br><hr>    
+
+
+    <u>36. Create a button that removes all child elements inside a div</u><br><br>
+    <div id="parentDiv">
+    <p>Child 1</p>
+    <p>Child 2</p>
+    <span>Child 3</span>
+    </div>
+
+    <button onclick="removeChildren()">Remove All Children</button>
+
+    <script>
+        function removeChildren() {
+            document.getElementById("parentDiv").innerHTML = "";
+        }
+    </script>
+    <br><hr>
+
+
+    <u>37. Display the total word count from multiple input fields</u><br><br>
+    <input type="text" class="wordInput" placeholder="First text"><br><br>
+    <input type="text" class="wordInput" placeholder="Second text"><br><br>
+
+    <button onclick="countWords()">Count Words</button>
+    <p id="wordCount"></p>
+
+    <script>
+        function countWords() {
+            let inputs = document.querySelectorAll(".wordInput");
+            let totalWords = 0;
+
+            inputs.forEach(input => {
+                let words = input.value.trim().split(/\s+/);
+                if (input.value.trim() !== "") {
+                    totalWords += words.length;
+                }
+            });
+
+            document.getElementById("wordCount").innerText =
+                "Total words: " + totalWords;
+        }
+    </script>
+    <br><hr>
+
+
+    <u>38. Create a button that locks and unlocks a form</u><br><br>
+    <form id="myForm">
+    <input type="text" placeholder="Name"><br><br>
+    <input type="email" placeholder="Email"><br><br>
+    </form>
+
+    <button onclick="toggleForm()">Lock / Unlock Form</button>
+
+    <script>
+        let locked = false;
+
+        function toggleForm() {
+            let inputs = document.querySelectorAll("#myForm input");
+
+            inputs.forEach(input => {
+                input.disabled = !locked;
+            });
+
+            locked = !locked;
+        }
+    </script>
+    <br><hr>
+
+
+    <u>39. Display a warning when the user tries to refresh the page</u><br><br>
+    <script>
+    window.onbeforeunload = function () {
+        return "Are you sure you want to refresh this page?";
+    };
+</script>
+<br><hr>
+
+
+    <u>40. Create a simple layout using semantic HTML tags</u><br><br>
+    <header style="background:#eee; padding:10px;">
+    <h2>Header</h2>
+    </header>
+
+    <nav style="background:#ccc; padding:10px;">
+        Navigation Menu
+    </nav>
+
+    <main style="padding:10px;">
+        <section>
+            <h3>Main Content</h3>
+            <p>This is the main section</p>
+        </section>
+    </main>
+
+    <footer style="background:#eee; padding:10px;">
+        Footer
+    </footer>
+    <br><hr>
+</body>
+</html>

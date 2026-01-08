@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS TAsks PAge1</title>
+</head>
+<body>
+    <u>1. Create a webpage and display a greeting message based on time</u>
+    <p id="greeting"></p>
+<script>
+    let hour = new Date().getHours();
+    let message = "";
+
+    if (hour < 12) {
+        message = "Good Morning";
+    } else if (hour < 18) {
+        message = "Good Afternoon";
+    } else {
+        message = "Good Evening";
+    }
+
+    document.getElementById("greeting").innerText = message;
+</script><br><hr>
+
+
+    <u>2. Create a button that changes the text color of all headings</u>
+    <h1>Heading One</h1>
+    <h2>Heading Two</h2>
+
+    <button onclick="changeColor()">Change Heading Color</button>
+<script>
+    function changeColor() {
+        let headings = document.querySelectorAll("h1, h2");
+        headings.forEach(h => {
+            h.style.color = "red";
+        });
+    }
+</script>
+<br><hr>
+
+
+    <u>3. Create a button that changes the text background color of a paragraph</u>
+    <p id="paragraph">This is a paragraph</p>
+    <button id="colorBtn">Change Background</button>
+
+    <script>
+    document.getElementById("colorBtn").onclick = function () {
+        document.getElementById("paragraph").style.backgroundColor = "lightblue";
+    };
+    </script><br><hr>
+
+
+    <u>4. Show the browser name using JavaScript</u>
+    <p id="browser"></p>
+
+<script>
+    document.getElementById("browser").innerText =
+        "Browser Name: " + navigator.appName;
+</script><br><hr>
+
+
+    <u>5. Create a paragraph and change its letter spacing using JavaScript</u>
+    <p id="text">This paragraph spacing will change</p>
+    <button onclick="spacing()">Change Letter Spacing</button>
+
+    <script>
+    function spacing() {
+        document.getElementById("text").style.letterSpacing = "5px";
+    }
+    </script><br><hr>
+
+
+    <u>6. Create a button that changes the background color of only one section</u><br>
+    <section id="mySection" style="padding:20px; border:1px solid black;">
+    This is a section
+    </section>
+
+    <button onclick="changeBg()">Change Section Background</button>
+
+    <script>
+        function changeBg() {
+            document.getElementById("mySection").style.backgroundColor = "lightgreen";
+        }
+    </script><br><hr>
+
+
+    <u>7. Display the total number of links present on the page</u><br>
+    <a href="#">Link 1</a>
+    <a href="#">Link 2</a>
+    <a href="#">Link 3</a>
+
+    <p id="linkCount"></p>
+
+    <script>
+        let totalLinks = document.getElementsByTagName("a").length;
+        document.getElementById("linkCount").innerText =
+            "Total links on this page: " + totalLinks;
+    </script>
+    <br><hr>
+
+
+    <u>8. Create a text input and show the reversed value of the text</u><br>
+    <input type="text" id="inputText" placeholder="Enter text"><br><br>
+    <button onclick="reverseText()">Reverse</button>
+
+    <p id="result"></p>
+
+    <script>
+        function reverseText() {
+            let text = document.getElementById("inputText").value;
+            let reversed = text.split("").reverse().join("");
+            document.getElementById("result").innerText = reversed;
+        }
+    </script>
+    <br><hr>
+
+
+    <u>9. Create a button that hides the first list item</u><br><br>
+    <ul id="myList">
+    <li>First Item</li>
+    <li>Second Item</li>
+    <li>Third Item</li>
+    </ul>
+    <button onclick="hideFirst()">Hide First Item</button>
+    <script>
+        function hideFirst() {
+            document.getElementById("myList").children[0].style.display = "none";
+        }
+    </script><br><hr>
+
+
+    <u>10. Display the screen width and height on the page</u>
+    <p id="screenSize"></p>
+
+    <script>
+        document.getElementById("screenSize").innerText =
+            "Screen Width: " + screen.width + 
+            " | Screen Height: " + screen.height;
+    </script>
+    <br><hr>
+
+</body>
+</html>

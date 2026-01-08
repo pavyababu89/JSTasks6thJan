@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS TAsks PAge 3</title>
+</head>
+<body>
+    <u>21. Create a button that changes the background color randomly</u><br><br>
+    <button onclick="changeBgColor()">Change Background Color</button>
+
+    <script>
+        function changeBgColor() {
+            let colors = ["red", "green", "blue", "yellow", "pink", "orange"];
+            let randomColor = colors[Math.floor(Math.random() * colors.length)];
+            document.body.style.backgroundColor = randomColor;
+        }
+    </script>
+<br><hr>
+
+
+    <u>22. Display the number of characters excluding spaces in an input field</u><br><br>
+    <input type="text" id="charInput" placeholder="Type text">
+    <p id="charCount"></p>
+
+    <script>
+        document.getElementById("charInput").oninput = function () {
+            let text = this.value.replace(/\s/g, "");
+            document.getElementById("charCount").innerText =
+                "Characters (without spaces): " + text.length;
+        };
+    </script>
+    <br><hr>
+
+
+    <u>23. Create a button that hides all input fields on the page</u><br><br>
+    <input type="text" placeholder="Input 1"><br><br>
+    <input type="text" placeholder="Input 2"><br><br>
+
+    <button onclick="hideInputs()">Hide Inputs</button>
+
+    <script>
+        function hideInputs() {
+            let inputs = document.getElementsByTagName("input");
+            for (let i = 0; i < inputs.length; i++) {
+                inputs[i].style.display = "none";
+            }
+        }
+    </script>
+    <br><hr>
+
+
+    <u>24. Display a message when the user clicks anywhere on the page</u><br>
+    <p id="clickMsg"></p>
+
+    <script>
+        document.onclick = function () {
+            document.getElementById("clickMsg").innerText =
+                "You clicked somewhere on the page";
+        };
+    </script>
+    <br><hr>
+
+
+    <u>25. Create a simple header and change its height using JavaScript</u><br><br>
+    <header id="myHeader" style="background:#ccc; height:60px;">
+    Simple Header
+    </header>
+
+    <button onclick="changeHeight()">Change Header Height</button>
+
+    <script>
+        function changeHeight() {
+            document.getElementById("myHeader").style.height = "120px";
+        }
+    </script>
+    <br><hr>
+
+
+    <u>26. Validate input to allow only numbers and decimal values</u><br><br>
+    <input type="text1" id="numberInput" placeholder="Enter number or decimal">
+
+    <script>
+        document.getElementById("numberInput").oninput = function () {
+            this.value = this.value.replace(/[^0-9.]/g, "");
+        };
+    </script>
+    <br><hr>
+
+
+    <u>27. Create a button that copies text from an input field to the clipboard</u><br><br>
+    <input type="text" id="copyText" value="Copy this text"><br><br>
+    <button onclick="copyToClipboard()">Copy</button>
+
+    <script>
+        function copyToClipboard() {
+            let text = document.getElementById("copyText");
+            text.select();
+            navigator.clipboard.writeText(text.value);
+            alert("Text copied!");
+        }
+    </script>
+    <br><hr>
+
+
+    <u>28. Display the total number of form elements present on the page</u><br><br>
+    <form>
+    <input type="text"><br><br>
+    <input type="email"><br><br>
+    <button>Submit</button><br><br>
+    </form>
+
+    <p id="formCount"></p>
+
+    <script>
+        let elements = document.querySelectorAll("form *").length;
+        document.getElementById("formCount").innerText =
+            "Total form elements: " + elements;
+    </script>
+    <br><hr>
+
+
+    <u>29. Create a button that toggles border visibility of all divs</u>
+    <div style="padding:10px;">Div 1</div>
+    <div style="padding:10px;">Div 2</div>
+
+    <button onclick="toggleBorder()">Toggle Border</button>
+
+    <script>
+        let showBorder = false;
+
+        function toggleBorder() {
+            let divs = document.getElementsByTagName("div");
+            for (let i = 0; i < divs.length; i++) {
+                divs[i].style.border = showBorder ? "none" : "2px solid black";
+            }
+            showBorder = !showBorder;
+        }
+    </script>
+    <br><hr>
+
+
+    <u>30. Store and display the last visited time using localStorage</u>
+    <p id="visitTime"></p>
+
+    <script>
+        let lastVisit = localStorage.getItem("lastVisit");
+        document.getElementById("visitTime").innerText =
+            lastVisit ? "Last visited: " + lastVisit : "First visit!";
+
+        localStorage.setItem("lastVisit", new Date().toLocaleString());
+    </script>
+    <br><hr>
+
+</body>
+</html>
